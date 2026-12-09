@@ -1,5 +1,5 @@
 ARG ARCH=amd64
-ARG NODE_VERSION=18
+ARG NODE_VERSION=22
 ARG OS=bookworm-slim
 
 # Docker file to create an image for NodeJS application.
