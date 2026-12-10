@@ -15,7 +15,8 @@
         "build": "gulp build",
         "clean": "gulp clean",
         "start": "gulp serve",
-        "package": "gulp package"
+        "package": "gulp package",
+        "test": "vitest run"
     },
     "devDependencies": {
         "copy-webpack-plugin": "^11.0.0",
@@ -28,6 +29,7 @@
         "gulp-eslint-new": "^1.8.2",
         "gulp-nodemon": "^2.5.0",
         "source-map-support": "^0.5.21",
+        "vitest": "^5.1.2",
         "webpack": "^5.88.1",
         "webpack-merge": "^5.9.0",
         "webpack-stream": "^7.0.0"

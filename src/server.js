@@ -12,9 +12,6 @@ export default appDir => {
     expressApp.use(express.urlencoded({ extended: false }));
     expressApp.use(nocache());
 
-    // Serve static files from the dist folder.
-    expressApp.use(express.static(appDir));
-
     // Handlers.
     expressApp.all("*", app(appDir));
 
