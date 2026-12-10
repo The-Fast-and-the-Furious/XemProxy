@@ -6,11 +6,7 @@ import YAML from "yaml";
 import fs from "fs";
 import path from "path";
 import lodash from "lodash";
-import { fileURLToPath } from "url";
 import Request from "./request.js";
-
-// eslint-disable-next-line no-underscore-dangle
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const haveMap = (body, yaml) => {
     const excludeEntries = yaml.exclude || [];
@@ -131,7 +127,7 @@ const processError = (err, res) => {
     }
 };
 
-export default (req, res) => {
+export default appDir => (req, res) => {
     // Process the request.
     console.info(`Request received for ${req.originalUrl}`);
     try {
@@ -140,7 +136,7 @@ export default (req, res) => {
         Request.get(req.url).then(response => {
             res.set("Content-Type", "application/json");
             const body = response.body;
-            const rawData = fs.readFileSync(path.join(__dirname, "config.yml"), "utf-8");
+            const rawData = fs.readFileSync(path.join(appDir, "config.yml"), "utf-8");
             const yaml = YAML.parse(rawData, { strict: true });
             if (req.query.origin && response.type === "application/json" && url.startsWith("/map/havemap")) {
                 console.log("Getting all mappings thexem has to offer (+ mine)");
