@@ -13,12 +13,13 @@ const files = {
 
 // thexem.info is the only network boundary: answer like upstream does
 const upstreamRequests = [];
+let upstreamHavemap = ["1001"];
 const fakeUpstream = config => {
     upstreamRequests.push(config.url);
 
     if (config.url.startsWith("https://thexem.info/map/havemap")) {
         return Promise.resolve({
-            data: JSON.stringify({ result: "success", data: ["1001"], message: "" }),
+            data: JSON.stringify({ result: "success", data: upstreamHavemap, message: "" }),
             status: 200,
             statusText: "OK",
             headers: { "content-type": "application/json" },
@@ -91,5 +92,18 @@ describe("proxied thexem.info routes", () => {
         expect(response.headers.get("content-type")).toMatch(/^application\/json/);
         expect(body.data).toEqual(["1001", "77715"]);
         expect(upstreamRequests).toContain("https://thexem.info/map/havemap?origin=tvdb");
+    });
+
+    it("lists a configured show only once when upstream already has it", async () => {
+        upstreamHavemap = ["1001", "77715"];
+
+        try {
+            const response = await fetch(`${baseUrl}/map/havemap?origin=tvdb`);
+            const body = await response.json();
+
+            expect(body.data).toEqual(["1001", "77715"]);
+        } finally {
+            upstreamHavemap = ["1001"];
+        }
     });
 });

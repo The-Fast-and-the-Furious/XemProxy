@@ -21,7 +21,8 @@ const haveMap = (body, yaml) => {
     includeEntries.forEach(entry => {
         const key = Object.keys(entry)[0];
         console.info(`Processing entry with TVDBID ${key}`);
-        if (!(key in body.data)) {
+        // upstream ids are strings, compare values (an "in" check only tests array indexes)
+        if (!body.data.map(String).includes(key)) {
             body.data.push(key);
         }
     });
